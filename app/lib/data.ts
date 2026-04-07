@@ -216,3 +216,23 @@ export async function fetchFilteredCustomers(query: string) {
     throw new Error('Failed to fetch customer table.');
   }
 }
+
+export async function fetchCustomerById(id: string) {
+  try {
+    const customers = await sql<CustomerField[]>`
+      SELECT
+		  customers.name,
+		  invoices.status,
+		  invoices.amount
+		FROM customers
+		INNER JOIN invoices ON customers.id = invoices.customer_id
+		WHERE
+		  customers.id = '1bc75dec-9969-4758-9cf9-6c552bd238d6'
+    `;
+
+    return customers;
+  } catch (err) {
+    console.error('Database Error:', err);
+    throw new Error('Failed to fetch all customers.');
+  }
+}
